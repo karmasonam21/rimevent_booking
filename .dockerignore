@@ -1,0 +1,6 @@
+.git
+.venv
+.env
+node_modules
+plain-php/storage/sessions/*
+*.log

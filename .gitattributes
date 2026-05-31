@@ -1,0 +1,16 @@
+* text=auto eol=lf
+# Set default behavior to automatically normalize line endings.
+#This helps avoid Windows/Mac/Linux line-ending problems.
+
+# These file types use language-specific diff rules.
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
+
+#These files/folders are ignored when Git creates an archive/export, like git archive.

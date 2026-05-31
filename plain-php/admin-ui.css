@@ -1,0 +1,149 @@
+:root {
+    --admin-ribbon-start: transparent;
+    --admin-ribbon-end: transparent;
+    --admin-tab-bg: transparent;
+    --admin-tab-bg-active: transparent;
+    --admin-tab-text: #ffffff;
+}
+
+.admin-ribbon-wrap {
+    margin-top: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.admin-ribbon {
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--admin-ribbon-start), var(--admin-ribbon-end));
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 22px rgba(88, 69, 148, 0.22);
+}
+
+.admin-ribbon-left,
+.admin-ribbon-right {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.admin-ribbon-brand {
+    color: #f9f7ff;
+    font-weight: 600;
+    margin-right: 0.6rem;
+    white-space: nowrap;
+}
+
+.admin-tab {
+    background: var(--admin-tab-bg);
+    color: var(--admin-tab-text);
+    border-radius: 0;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    text-decoration: none;
+}
+
+.admin-tab:hover,
+.admin-tab:focus {
+    background: transparent;
+    color: #58b947;
+}
+
+.admin-tab.active {
+    background: transparent;
+    color: #58b947;
+    font-weight: 600;
+}
+
+.admin-user-chip {
+    color: #ffffff;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.admin-user-chip strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.admin-nav-inline {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.admin-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 1.25rem;
+}
+
+.admin-logout {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 0;
+    border-radius: 0;
+}
+
+.admin-logout:hover,
+.admin-logout:focus {
+    background: transparent;
+    color: #58b947;
+}
+
+@media (max-width: 768px) {
+    .admin-nav-inline {
+        margin-left: 0;
+        gap: 0.8rem;
+        width: 100%;
+    }
+
+    .admin-nav-right {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.8rem;
+    }
+}
+/* Hero section for admin dashboard */
+.hero {
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 520px;
+    padding: 0;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+}
+.hero .hero-content { position: relative; z-index: 2; }
+.hero .hero-title { font-size: 3.5rem; margin: 0; font-weight: 700; letter-spacing: 0.02em; text-align: center; }
+.hero .hero-sub { font-size: 1.05rem; margin: 0.5rem 0 0; color: rgba(255,255,255,0.9); text-align: center; }
+
+@media (max-width: 768px) {
+    .hero { min-height: 260px; padding: 0; border-radius: 8px; }
+    .hero .hero-title { font-size: 1.6rem; }
+    .hero .hero-sub { font-size: 0.95rem; }
+}

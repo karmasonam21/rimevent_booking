@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteRule ^directors/?$ directors.php [L,QSA]
+RewriteRule ^accountant/reports/?$ accountant-reports.php [L,QSA]
+RewriteRule ^events/?$ events.php [L,QSA]
+RewriteRule ^events/([0-9]+)/?$ events-detail.php?id=$1 [L,QSA]
+RewriteRule ^my-posts/?$ my-posts.php [L,QSA]
+RewriteRule ^admin/events/?$ admin-events.php [L,QSA]

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rim-event-booking
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health.php
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: MAIL_DRIVER
+        value: mail
+      - key: MAIL_FROM_NAME
+        value: RIM Event Booking
+    disk:
+      name: uploads
+      mountPath: /var/www/html/uploads
+      sizeGB: 1

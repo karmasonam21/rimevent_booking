@@ -1,0 +1,10 @@
+{
+  "name": "rim-event-booking-non-laravel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Non-Laravel project using plain PHP with optional Python utilities.",
+  "scripts": {
+    "start:xampp": "powershell -ExecutionPolicy Bypass -File scripts/start_xampp.ps1"
+  }
+}
+

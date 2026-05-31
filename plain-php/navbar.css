@@ -1,0 +1,560 @@
+@import url("system-theme.css");
+
+:root {
+    --rim-nav-bg: rgba(0, 0, 0, 0.68);
+    --rim-nav-border: rgba(255, 255, 255, 0.12);
+    --rim-nav-text: #ffffff;
+    --rim-nav-muted: #0f172a;
+    --rim-green: #58b947;
+    --rim-green-dark: #3f9633;
+    --rim-dropdown-bg: #ffffff;
+    --rim-dropdown-hover: #f3f4f6;
+    --rim-dropdown-border: rgba(148, 163, 184, 0.35);
+    --rim-nav-font: "Times New Roman", Times, serif;
+}
+
+.rim-navbar,
+.public-rim-navbar,
+.guard-rim-navbar,
+.accountant-navbar {
+    padding: 8px 0 !important;
+    background: var(--rim-nav-bg) !important;
+    border-bottom: 1px solid var(--rim-nav-border) !important;
+    backdrop-filter: blur(3px) !important;
+    font-family: var(--rim-nav-font) !important;
+    font-size: 14px !important;
+    animation: rimNavbarDrop 420ms ease both;
+}
+
+.hero-under-nav .rim-navbar {
+    background: var(--rim-nav-bg) !important;
+    border-bottom: 1px solid var(--rim-nav-border) !important;
+}
+
+.rim-navbar .container {
+    max-width: 1320px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+.rim-navbar .navbar-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-right: auto !important;
+    color: var(--rim-nav-text) !important;
+    font-family: var(--rim-nav-font) !important;
+    text-decoration: none !important;
+    transition: transform 180ms ease, opacity 180ms ease !important;
+}
+
+.rim-navbar .navbar-brand:hover,
+.rim-navbar .navbar-brand:focus {
+    transform: translateY(-1px);
+    opacity: 0.96;
+}
+
+.rim-logo-mark,
+.rim-navbar .rim-logo-mark {
+    width: 44px !important;
+    height: 28px !important;
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    object-fit: contain !important;
+    background-image: url('images/logo.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 220ms ease, filter 220ms ease !important;
+}
+
+.rim-navbar .navbar-brand:hover .rim-logo-mark,
+.rim-navbar .navbar-brand:focus .rim-logo-mark {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 10px rgba(88, 185, 71, 0.28));
+}
+
+.rim-brand-text {
+    color: var(--rim-nav-text) !important;
+    font-family: var(--rim-nav-font) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.09em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+}
+
+.rim-navbar .navbar-collapse {
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.rim-navbar .navbar-nav {
+    align-items: center !important;
+    gap: 18px !important;
+    margin-left: auto !important;
+}
+
+.rim-navbar .nav-item {
+    align-items: center !important;
+}
+
+.rim-navbar .nav-link,
+.rim-navbar .dropdown-toggle {
+    position: relative !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    color: var(--rim-nav-text) !important;
+    font-family: var(--rim-nav-font) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+}
+
+.rim-navbar .nav-link::after,
+.rim-navbar .dropdown-toggle::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 5px !important;
+    height: 2px !important;
+    border: 0 !important;
+    background: var(--rim-green) !important;
+    border-radius: 999px !important;
+    transform: scaleX(0) !important;
+    transform-origin: center !important;
+    transition: transform 180ms ease !important;
+}
+
+.rim-navbar .nav-link:hover,
+.rim-navbar .nav-link:focus,
+.rim-navbar .dropdown-toggle:hover,
+.rim-navbar .dropdown-toggle:focus {
+    color: var(--rim-nav-text) !important;
+    transform: translateY(-1px);
+}
+
+.rim-navbar .nav-link:hover::after,
+.rim-navbar .nav-link:focus::after,
+.rim-navbar .dropdown-toggle:hover::after,
+.rim-navbar .dropdown-toggle:focus::after,
+.rim-navbar .nav-link.active::after,
+.rim-navbar .dropdown-toggle.active::after,
+.rim-navbar .nav-link[aria-current="page"]::after {
+    transform: scaleX(1) !important;
+}
+
+.rim-navbar .nav-link.active,
+.rim-navbar .dropdown-toggle.active,
+.rim-navbar .nav-link[aria-current="page"] {
+    color: var(--rim-green) !important;
+    font-weight: 600 !important;
+}
+
+.rim-navbar .dropdown-menu {
+    min-width: 220px !important;
+    margin-top: 6px !important;
+    padding: 6px 0 !important;
+    background: var(--rim-dropdown-bg) !important;
+    border: 1px solid var(--rim-dropdown-border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14) !important;
+    font-family: var(--rim-nav-font) !important;
+    font-size: 14px !important;
+    animation: rimDropdownFade 180ms ease both;
+}
+
+.rim-navbar .dropdown-item,
+.rim-navbar .dropdown-item-text {
+    min-height: 38px !important;
+    padding: 9px 14px !important;
+    color: var(--rim-nav-muted) !important;
+    background: transparent !important;
+    font-family: var(--rim-nav-font) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+}
+
+.rim-navbar .dropdown-item-text,
+.rim-navbar .accountant-user-name {
+    color: var(--rim-green-dark) !important;
+    font-weight: 700 !important;
+}
+
+.rim-navbar .dropdown-item:hover,
+.rim-navbar .dropdown-item:focus {
+    background: var(--rim-dropdown-hover) !important;
+    color: var(--rim-nav-muted) !important;
+}
+
+.rim-navbar .dropdown-item.active,
+.rim-navbar .dropdown-item:active {
+    background: #ecf8e9 !important;
+    color: var(--rim-green-dark) !important;
+    font-weight: 600 !important;
+}
+
+.rim-navbar .dropdown-divider {
+    margin: 4px 0 !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.35) !important;
+}
+
+.rim-btn-book {
+    min-width: 118px !important;
+    min-height: 38px !important;
+    padding: 7px 14px !important;
+    border: 1px solid var(--rim-green) !important;
+    border-radius: 4px !important;
+    background: var(--rim-green) !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: var(--rim-nav-font) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+}
+
+.rim-btn-book:hover,
+.rim-btn-book:focus {
+    background: var(--rim-green-dark) !important;
+    border-color: var(--rim-green-dark) !important;
+    color: #ffffff !important;
+}
+
+@keyframes rimNavbarDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rimDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Lightweight shared UI polish for existing PHP pages. */
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn,
+button,
+.card,
+.dropdown-menu,
+.form-control,
+.form-select,
+.table,
+.modal-content,
+.rim-navbar .nav-link,
+.rim-navbar .dropdown-item {
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 160ms ease !important;
+}
+
+.btn:hover,
+button:hover,
+.rim-btn-book:hover {
+    transform: translateY(-1px);
+}
+
+.card:hover,
+.head:hover,
+.event-row:hover,
+.hall-card:hover,
+.venue-card:hover,
+.booking-card:hover,
+.payment-card:hover,
+.report-card:hover,
+.notification-card:hover {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+.stat-card,
+.booking-card,
+.summary-card,
+.recent-bookings-card,
+.metric-card,
+.finance-card,
+.workflow-card,
+.data-panel,
+.dashboard-head,
+.feed-head,
+.filters,
+.head,
+.event-row,
+.booking-card,
+.balance-card,
+.profile-card,
+.settings-card,
+.notification-card {
+    animation: rimLoginSurfaceIn 480ms ease both;
+}
+
+.stat-card:nth-child(2),
+.booking-card:nth-child(2),
+.summary-card:nth-child(2),
+.metric-card:nth-child(2),
+.finance-card:nth-child(2),
+.workflow-card:nth-child(2) {
+    animation-delay: 60ms;
+}
+
+.stat-card:nth-child(3),
+.booking-card:nth-child(3),
+.summary-card:nth-child(3),
+.metric-card:nth-child(3),
+.finance-card:nth-child(3),
+.workflow-card:nth-child(3) {
+    animation-delay: 120ms;
+}
+
+.stat-card:nth-child(4),
+.booking-card:nth-child(4),
+.summary-card:nth-child(4),
+.metric-card:nth-child(4),
+.finance-card:nth-child(4),
+.workflow-card:nth-child(4) {
+    animation-delay: 180ms;
+}
+
+@keyframes rimLoginSurfaceIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba(88, 185, 71, 0.65) !important;
+    box-shadow: 0 0 0 0.2rem rgba(88, 185, 71, 0.14) !important;
+}
+
+@media (max-width: 575.98px) {
+    .rim-navbar .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .rim-brand-text {
+        font-size: 12px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rim-navbar,
+    .dropdown-menu,
+    .stat-card,
+    .booking-card,
+    .summary-card,
+    .recent-bookings-card,
+    .metric-card,
+    .finance-card,
+    .workflow-card,
+    .data-panel,
+    .dashboard-head,
+    .feed-head,
+    .filters,
+    .head,
+    .event-row,
+    .balance-card,
+    .profile-card,
+    .settings-card,
+    .notification-card {
+        animation: none !important;
+    }
+}
+
+.rim-navbar .bi-bell,
+.rim-navbar .bi-person-circle {
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
+}
+
+.rim-navbar .nav-link .badge,
+.rim-navbar .nav-item .badge {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 0.65rem !important;
+    line-height: 1 !important;
+    padding: 0.18rem 0.38rem !important;
+}
+
+.rim-notifications-menu {
+    width: 320px !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+}
+
+.rim-notifications-menu .dropdown-item {
+    white-space: normal !important;
+}
+
+.rim-notifications-menu .notification-link {
+    display: grid !important;
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    align-items: flex-start !important;
+    background: #fff !important;
+    transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.rim-notifications-menu .notification-link:hover {
+    transform: translateX(2px);
+}
+
+.rim-notifications-menu .notification.active {
+    background: #28a745 !important;
+    color: #fff !important;
+    box-shadow: 0 12px 24px rgba(40, 167, 69, 0.22) !important;
+}
+
+.rim-notifications-menu .notif-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.rim-notifications-menu .notif-icon-approved { color: #15803d; background: #dcfce7; }
+.rim-notifications-menu .notif-icon-rejected { color: #b91c1c; background: #fee2e2; }
+.rim-notifications-menu .notif-icon-payment { color: #1d4ed8; background: #dbeafe; }
+.rim-notifications-menu .notif-icon-booking { color: #b45309; background: #fef3c7; }
+.rim-notifications-menu .notif-icon-general { color: #475569; background: #e2e8f0; }
+
+.rim-notifications-menu .notif-copy {
+    min-width: 0;
+    display: block;
+}
+
+.rim-notifications-menu .notif-title {
+    display: block;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+}
+
+.rim-notifications-menu .notification-link.unread .notif-title {
+    color: var(--rim-green-dark) !important;
+}
+
+.rim-notifications-menu .notification.active .notif-title,
+.rim-notifications-menu .notification.active .notif-message,
+.rim-notifications-menu .notification.active .notif-time {
+    color: #fff !important;
+}
+
+.rim-notifications-menu .notif-title.is-read,
+.rim-notifications-menu .notif-message,
+.rim-notifications-menu .notif-time,
+.rim-notifications-menu .notif-empty {
+    color: #64748b !important;
+}
+
+.rim-notifications-menu .notif-message,
+.rim-notifications-menu .notif-time {
+    display: block;
+    margin-top: 3px;
+}
+
+.rim-notifications-menu .notif-view-all {
+    justify-content: center !important;
+    text-align: center !important;
+    color: var(--rim-green-dark) !important;
+    font-weight: 600 !important;
+}
+
+.rim-booking-highlight,
+.highlight-row {
+    background: #dcfce7 !important;
+    outline: 2px solid #22c55e !important;
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18), 0 16px 34px rgba(15, 23, 42, 0.16) !important;
+    animation: rim-booking-pulse 1.2s ease-in-out infinite alternate;
+}
+
+tr.rim-booking-highlight > td,
+tr.highlight-row > td {
+    background: #dcfce7 !important;
+}
+
+.rim-booking-highlight-fade {
+    animation: none !important;
+    transition: background-color 2.2s ease, outline-color 2.2s ease, box-shadow 2.2s ease !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
+}
+
+@keyframes rim-booking-pulse {
+    from { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14), 0 12px 28px rgba(15, 23, 42, 0.12); }
+    to { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0.25), 0 18px 38px rgba(15, 23, 42, 0.18); }
+}
+
+.rim-navbar .navbar-toggler {
+    padding: 4px 8px !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.rim-navbar .navbar-toggler-icon {
+    filter: invert(1) grayscale(1) brightness(2) !important;
+}
+
+@media (max-width: 991.98px) {
+    .rim-navbar .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .rim-navbar .navbar-collapse {
+        padding-top: 12px !important;
+    }
+
+    .rim-navbar .navbar-nav {
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    .rim-navbar .nav-link,
+    .rim-navbar .dropdown-toggle {
+        min-height: 36px !important;
+        padding: 6px 0 !important;
+        font-size: 14px !important;
+    }
+
+    .rim-navbar .dropdown-menu {
+        margin-top: 2px !important;
+        min-width: 100% !important;
+    }
+
+    .rim-btn-book {
+        min-width: 112px !important;
+        min-height: 36px !important;
+        padding: 7px 12px !important;
+    }
+}

@@ -1,0 +1,34 @@
+:root {
+    --rim-system-font: "Times New Roman", Times, serif;
+}
+
+html,
+body,
+body *:not(.bi):not([class^="bi-"]):not([class*=" bi-"]) {
+    font-family: var(--rim-system-font) !important;
+}
+
+button,
+input,
+select,
+textarea,
+.btn,
+.form-control,
+.form-select,
+.dropdown-menu,
+.modal,
+.table {
+    font-family: var(--rim-system-font) !important;
+}
+
+.bi,
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+    font-family: "bootstrap-icons" !important;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+}
+

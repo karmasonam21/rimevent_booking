@@ -1,0 +1,401 @@
+@import url("system-theme.css");
+
+:root {
+    --rim-chat-green: #58b947;
+    --rim-chat-green-dark: #2f7f28;
+    --rim-chat-ink: #102015;
+    --rim-chat-muted: #617067;
+    --rim-chat-border: rgba(88, 185, 71, 0.22);
+    --rim-chat-surface: rgba(255, 255, 255, 0.94);
+    --rim-chat-soft: #f5fbf3;
+}
+
+.rim-chatbot,
+.rim-chatbot * {
+    box-sizing: border-box;
+}
+
+.rim-chatbot {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1080;
+    font-family: var(--rim-system-font, "Times New Roman", Times, serif);
+}
+
+.rim-chatbot-toggle {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border: 0;
+    border-radius: 50%;
+    color: #ffffff;
+    background: var(--rim-chat-green);
+    box-shadow: 0 12px 28px rgba(25, 111, 33, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.rim-chatbot-toggle:hover,
+.rim-chatbot-toggle:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 50px rgba(25, 111, 33, 0.38);
+    outline: none;
+}
+
+.rim-chatbot-toggle-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.rim-chatbot-toggle-pulse { display: none; }
+
+.rim-chatbot-panel {
+    width: min(386px, calc(100vw - 28px));
+    height: min(610px, calc(100vh - 104px));
+    margin-bottom: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform-origin: bottom right;
+    animation: rimChatPanelIn 220ms ease both;
+}
+
+.rim-chatbot-panel[hidden] {
+    display: none;
+}
+
+.rim-chatbot-header {
+    min-height: 78px;
+    flex: 0 0 auto;
+    padding: 16px 17px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #17351d, var(--rim-chat-green-dark));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.rim-chatbot-brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rim-chatbot-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    font-size: 20px;
+}
+
+.rim-chatbot-title,
+.rim-chatbot-status {
+    margin: 0;
+    line-height: 1.15;
+}
+
+.rim-chatbot-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.rim-chatbot-status {
+    margin-top: 5px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.78);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rim-chatbot-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9df38f;
+    box-shadow: 0 0 0 4px rgba(157, 243, 143, 0.18);
+}
+
+.rim-chatbot-minimize {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.rim-chatbot-minimize:hover,
+.rim-chatbot-minimize:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+}
+
+.rim-chatbot-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 18px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+.rim-chatbot-card {
+    animation: rimChatStepIn 240ms ease both;
+}
+
+.rim-chatbot-message {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+}
+
+.rim-chatbot-message-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #ffffff;
+    background: var(--rim-chat-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(88, 185, 71, 0.28);
+}
+
+.rim-chatbot-bubble {
+    padding: 14px 15px;
+    border: 1px solid var(--rim-chat-border);
+    border-radius: 17px 17px 17px 5px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--rim-chat-ink);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.rim-chatbot-bubble p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.42;
+}
+
+.rim-chatbot-options {
+    margin-top: 14px;
+    display: grid;
+    gap: 9px;
+}
+
+.rim-chatbot-option {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid rgba(88, 185, 71, 0.22);
+    border-radius: 14px;
+    color: var(--rim-chat-ink);
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.rim-chatbot-option:hover,
+.rim-chatbot-option:focus-visible {
+    transform: translateY(-1px);
+    border-color: rgba(88, 185, 71, 0.55);
+    background: var(--rim-chat-soft);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    outline: none;
+}
+
+.rim-chatbot-option.is-selected {
+    color: #ffffff;
+    border-color: var(--rim-chat-green-dark);
+    background: var(--rim-chat-green-dark);
+}
+
+.rim-chatbot-option-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(88, 185, 71, 0.12);
+    color: var(--rim-chat-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rim-chatbot-option.is-selected .rim-chatbot-option-icon {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.rim-chatbot-option-text {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.rim-chatbot-option-arrow {
+    color: rgba(16, 32, 21, 0.38);
+    justify-self: end;
+}
+
+.rim-chatbot-option.is-selected .rim-chatbot-option-arrow {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.rim-chatbot-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 999px;
+    color: var(--rim-chat-muted);
+    background: #ffffff;
+    border: 1px solid var(--rim-chat-border);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    animation: rimChatStepIn 180ms ease both;
+}
+
+.rim-chatbot-dots {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.rim-chatbot-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rim-chat-green);
+    animation: rimChatDot 900ms ease-in-out infinite;
+}
+
+.rim-chatbot-dots span:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.rim-chatbot-dots span:nth-child(3) {
+    animation-delay: 240ms;
+}
+
+.rim-chatbot-footer {
+    min-height: 64px;
+    flex: 0 0 auto;
+    padding: 11px 14px;
+    border-top: 1px solid rgba(88, 185, 71, 0.18);
+    background: rgba(255, 255, 255, 0.9);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.rim-chatbot-control {
+    border: 1px solid rgba(88, 185, 71, 0.2);
+    border-radius: 14px;
+    color: var(--rim-chat-green-dark);
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.rim-chatbot-control:hover,
+.rim-chatbot-control:focus-visible {
+    background: var(--rim-chat-soft);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.rim-chatbot-control:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes rimChatPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes rimChatStepIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rimChatDot {
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rim-chatbot {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .rim-chatbot-toggle {
+        width: 56px;
+        height: 56px;
+    }
+
+    .rim-chatbot-panel {
+        width: calc(100vw - 28px);
+        height: min(590px, calc(100vh - 92px));
+        border-radius: 20px;
+    }
+
+    .rim-chatbot-body {
+        padding: 14px;
+    }
+}
