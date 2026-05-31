@@ -1,6 +1,6 @@
 # RIM Event Booking (Non-Laravel)
 
-This project uses plain PHP.
+Event and Hall Booking Management System with multi-role workflow for Admin, Student, Faculty, Staff, Guard, Accountant, and external agency users. Includes hall management, booking approval, payment verification, event posts, notifications, and reporting.
 
 ## Stack
 
